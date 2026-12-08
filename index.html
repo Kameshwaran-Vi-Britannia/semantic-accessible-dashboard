@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard - Accessible Dashboard</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <p class="brand">Accessible Dashboard</p>
+    <nav aria-label="Primary">
+      <ul class="nav-list">
+          <li><a href="index.html" aria-current="page">Dashboard</a></li>
+          <li><a href="reports.html">Reports</a></li>
+          <li><a href="settings.html">Settings</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" aria-labelledby="sidebar-title">
+      <h2 id="sidebar-title">Quick links</h2>
+      <nav aria-label="Sidebar">
+        <ul>
+          <li><a href="index.html#summary">Summary</a></li>
+          <li><a href="index.html#activity">Recent activity</a></li>
+          <li><a href="reports.html#sales-table">Sales table</a></li>
+          <li><a href="settings.html#profile">Profile form</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main id="main-content">
+      <h1>Dashboard</h1>
+
+      <section id="summary" aria-labelledby="summary-title">
+        <h2 id="summary-title">Summary</h2>
+        <div class="cards">
+          <article class="card">
+            <h3>Total users</h3>
+            <p class="metric">1,284</p>
+          </article>
+          <article class="card">
+            <h3>Open issues</h3>
+            <p class="metric">17</p>
+          </article>
+          <article class="card">
+            <h3>Resolved this week</h3>
+            <p class="metric">42</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="activity" aria-labelledby="activity-title">
+        <h2 id="activity-title">Recent activity</h2>
+        <article class="card">
+          <h3>Contrast fixes shipped</h3>
+          <p>Text and background colors now meet a 4.5:1 ratio.</p>
+        </article>
+        <article class="card">
+          <h3>Focus styles added</h3>
+          <p>Every interactive control shows a visible focus outline.</p>
+        </article>
+        <p>
+          <button type="button" class="btn" data-open-modal="note-dialog">Add a quick note</button>
+        </p>
+      </section>
+
+      <dialog id="note-dialog" aria-labelledby="note-title">
+        <form method="dialog">
+          <h2 id="note-title">Add a quick note</h2>
+          <p>
+            <label for="note-text">Note</label><br>
+            <textarea id="note-text" name="note" rows="4" maxlength="200" required aria-describedby="note-hint"></textarea>
+          </p>
+          <p id="note-hint" class="hint">Required. Up to 200 characters.</p>
+          <div class="dialog-actions">
+            <button type="submit" class="btn" value="save">Save note</button>
+            <button type="submit" class="btn btn-secondary" value="cancel" formnovalidate>Cancel</button>
+          </div>
+        </form>
+      </dialog>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <p>Task 3 project: semantic HTML5 and WCAG 2.1 accessible components.</p>
+  </footer>
+  <script src="components/modal.js"></script>
+</body>
+</html>
