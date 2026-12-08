@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reports - Accessible Dashboard</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <p class="brand">Accessible Dashboard</p>
+    <nav aria-label="Primary">
+      <ul class="nav-list">
+          <li><a href="index.html">Dashboard</a></li>
+          <li><a href="reports.html" aria-current="page">Reports</a></li>
+          <li><a href="settings.html">Settings</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" aria-labelledby="sidebar-title">
+      <h2 id="sidebar-title">Quick links</h2>
+      <nav aria-label="Sidebar">
+        <ul>
+          <li><a href="index.html#summary">Summary</a></li>
+          <li><a href="index.html#activity">Recent activity</a></li>
+          <li><a href="reports.html#sales-table">Sales table</a></li>
+          <li><a href="settings.html#profile">Profile form</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main id="main-content">
+      <h1>Reports</h1>
+
+      <section id="sales-table" aria-labelledby="sales-title">
+        <h2 id="sales-title">Sales by region</h2>
+        <div class="table-wrap" role="region" aria-label="Sales by region table" tabindex="0">
+          <table>
+            <caption>Quarterly sales by region, in thousands of rupees</caption>
+            <thead>
+              <tr>
+                <th scope="col">Region</th>
+                <th scope="col" class="num">Q1</th>
+                <th scope="col" class="num">Q2</th>
+                <th scope="col" class="num">Q3</th>
+                <th scope="col" class="num">Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">North</th>
+                <td class="num">120</td>
+                <td class="num">135</td>
+                <td class="num">150</td>
+                <td class="num">405</td>
+              </tr>
+              <tr>
+                <th scope="row">South</th>
+                <td class="num">200</td>
+                <td class="num">210</td>
+                <td class="num">190</td>
+                <td class="num">600</td>
+              </tr>
+              <tr>
+                <th scope="row">East</th>
+                <td class="num">90</td>
+                <td class="num">95</td>
+                <td class="num">110</td>
+                <td class="num">295</td>
+              </tr>
+              <tr>
+                <th scope="row">West</th>
+                <td class="num">160</td>
+                <td class="num">170</td>
+                <td class="num">180</td>
+                <td class="num">510</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <th scope="row">All regions</th>
+                <td class="num">570</td>
+                <td class="num">610</td>
+                <td class="num">630</td>
+                <td class="num">1,810</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </section>
+
+      <section aria-labelledby="export-title">
+        <h2 id="export-title">Export</h2>
+        <p>
+          <button type="button" class="btn" data-open-modal="export-dialog">Export report</button>
+        </p>
+      </section>
+
+      <dialog id="export-dialog" aria-labelledby="export-title-dialog">
+        <form method="dialog">
+          <h2 id="export-title-dialog">Export report</h2>
+          <p>The sales table will be exported as a CSV file. Continue?</p>
+          <div class="dialog-actions">
+            <button type="submit" class="btn" value="confirm">Export</button>
+            <button type="submit" class="btn btn-secondary" value="cancel">Cancel</button>
+          </div>
+        </form>
+      </dialog>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <p>Task 3 project: semantic HTML5 and WCAG 2.1 accessible components.</p>
+  </footer>
+  <script src="components/modal.js"></script>
+</body>
+</html>
