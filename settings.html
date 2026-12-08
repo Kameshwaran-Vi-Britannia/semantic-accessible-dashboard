@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Settings - Accessible Dashboard</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <p class="brand">Accessible Dashboard</p>
+    <nav aria-label="Primary">
+      <ul class="nav-list">
+          <li><a href="index.html">Dashboard</a></li>
+          <li><a href="reports.html">Reports</a></li>
+          <li><a href="settings.html" aria-current="page">Settings</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" aria-labelledby="sidebar-title">
+      <h2 id="sidebar-title">Quick links</h2>
+      <nav aria-label="Sidebar">
+        <ul>
+          <li><a href="index.html#summary">Summary</a></li>
+          <li><a href="index.html#activity">Recent activity</a></li>
+          <li><a href="reports.html#sales-table">Sales table</a></li>
+          <li><a href="settings.html#profile">Profile form</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main id="main-content">
+      <h1>Settings</h1>
+
+      <section id="profile" aria-labelledby="profile-title">
+        <h2 id="profile-title">Profile form</h2>
+        <p class="hint">Fields marked required must be filled in.</p>
+
+        <form id="profile-form" action="#" method="post">
+          <fieldset>
+            <legend>Personal details</legend>
+
+            <p>
+              <label for="full-name">Full name (required)</label>
+              <input type="text" id="full-name" name="full_name" autocomplete="name" required minlength="2">
+            </p>
+
+            <p>
+              <label for="email">Email address (required)</label>
+              <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-hint">
+            </p>
+            <p id="email-hint" class="hint">Example: name@example.com</p>
+
+            <p>
+              <label for="phone">Phone number</label>
+              <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="numeric" pattern="[0-9]{10}" aria-describedby="phone-hint">
+            </p>
+            <p id="phone-hint" class="hint">10 digits, numbers only.</p>
+
+            <p>
+              <label for="role">Role</label>
+              <select id="role" name="role">
+                <option value="student">Student</option>
+                <option value="developer">Developer</option>
+                <option value="designer">Designer</option>
+              </select>
+            </p>
+          </fieldset>
+
+          <fieldset>
+            <legend>Preferred contact method</legend>
+            <p>
+              <input type="radio" id="contact-email" name="contact" value="email" checked>
+              <label for="contact-email">Email</label>
+            </p>
+            <p>
+              <input type="radio" id="contact-phone" name="contact" value="phone">
+              <label for="contact-phone">Phone</label>
+            </p>
+          </fieldset>
+
+          <fieldset>
+            <legend>Notifications</legend>
+            <p>
+              <input type="checkbox" id="notify-news" name="notify" value="news">
+              <label for="notify-news">Product news</label>
+            </p>
+            <p>
+              <input type="checkbox" id="notify-security" name="notify" value="security" checked>
+              <label for="notify-security">Security alerts</label>
+            </p>
+          </fieldset>
+
+          <p>
+            <label for="bio">About you</label>
+            <textarea id="bio" name="bio" rows="4" maxlength="300" aria-describedby="bio-hint"></textarea>
+          </p>
+          <p id="bio-hint" class="hint">Optional. Up to 300 characters.</p>
+
+          <p>
+            <button type="submit" class="btn">Save profile</button>
+          </p>
+          <p id="form-status" role="status"></p>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <p>Task 3 project: semantic HTML5 and WCAG 2.1 accessible components.</p>
+  </footer>
+  <script src="components/form-feedback.js"></script>
+</body>
+</html>
