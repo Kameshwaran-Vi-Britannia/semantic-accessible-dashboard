@@ -46,7 +46,7 @@ and WCAG 2.1 accessibility practices. No frameworks, no build step.
 ## Validation
 
 Each page was checked at https://validator.w3.org/nu/ using Direct Input.
-Result: Result: **0 errors on index.html, reports.html and settings.html.** Screenshots are in docs/screenshots/.
+Result: Result: **0 errors on index.html, reports.html and settings.html.** Screenshots are in docs/.
 
 ## Run locally
 
